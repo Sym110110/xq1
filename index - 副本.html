@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>蔬菜小乐园</title>
+
+   <style>
+        /* 新增绿叶装饰边框 */
+        .vegetable {
+            position: relative;
+            overflow: visible;
+            border: 3px solid transparent;
+            background: white;
+            transition: transform 0.3s;
+        }
+
+        .vegetable::before {
+            content: "";
+            position: absolute;
+            inset: -15px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%2381c784" d="M20,0 Q40,10 50,30 Q60,10 80,0 L100,20 Q90,40 70,50 Q90,60 100,80 L80,100 Q60,90 50,70 Q40,90 20,100 L0,80 Q10,60 30,50 Q10,40 0,20 Z"/></svg>');
+            background-size: 25px;
+            opacity: 0.4;
+            z-index: -1;
+            animation: leafFlow 20s linear infinite;
+        }
+
+        .daily-vegetable::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%232e7d32" d="M50 0Q30 20 20 40Q40 60 50 80Q60 60 80 40Q70 20 50 0"/></svg>');
+        }
+
+        @keyframes leafFlow {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+
+        /* 保持原有基础样式 */
+        body {
+            padding: 2vh 20px;
+            min-height: 60vh;
+            font-family: "Comic Sans MS", cursive;
+            background-color: #e8f5e9;
+        }
+
+        .vegetable:hover {
+            transform: scale(1.1);
+            background-color: #f0f4c3;
+        }
+
+        .header h1 {
+            font-size: 6vw;
+            padding: 2vh 0;
+            color: #2e7d32;
+        }
+
+        .vegetable div {
+            font-size: 6vw;
+            margin-top: 1vh;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .vegetable-garden {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2vh;
+            padding: 2vh 20px;
+        }
+
+        .vegetable img {
+            width: 35vw;
+            height: 20vh;
+            max-width: 300px;
+            max-height: 180px;
+            margin-bottom: -30px;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 1000px) {
+            .vegetable::before {
+                background-size: 20px;
+                inset: -12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .vegetable::before {
+                background-size: 15px;
+                inset: -10px;
+            }
+        }
+    </style>
+
+<style>
+    /* 修改整体布局比例 */
+    body {
+        padding: 2vh 20px; /* 改为视口单位 */
+        min-height: 60vh; /* 减少40%高度 */
+    }
+
+    .header h1 {
+        font-size: 6vw; /* 改为视口单位 */
+        padding: 2vh 0;
+    }
+
+    .vegetable div {
+        font-size: 6vw; /* 改为视口单位 */
+        margin-top: 1vh;
+    }
+
+    .vegetable-garden {
+        gap: 2vh;
+        padding: 2vh 20px;
+    }
+
+    .vegetable img {
+        width: 35vw;
+        height: 20vh; /* 视口单位 */
+        max-width: 300px; /* 保持最大尺寸 */
+        max-height: 180px;
+    }
+
+    .carousel-container {
+        margin-bottom: -8vh;
+        padding: 0 2vw;
+    }
+
+    .chef-carousel {
+        width: 25vw;
+        height: 25vw;
+        max-width: 300px;
+        max-height: 300px;
+    }
+
+    .daily-vegetable {
+        width: 50vw;  /* 加宽文字框 */
+        height: 25vh; /* 增高文字框 */
+        margin: 0 3vw;
+    }
+
+    .emoji-row {
+        font-size: 7vw; /* 增大字体 */
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+    }
+
+    /* 调整媒体查询 */
+    @media (max-width: 1000px) {
+        .daily-vegetable {
+            width: 60vw;
+            height: 20vh;
+        }
+        .emoji-row {
+            font-size: 6vw;
+        }
+    }
+
+    @media (max-width: 800px) {
+        .daily-vegetable {
+            width: 70vw;
+            height: 18vh;
+        }
+        .chef-carousel {
+            width: 20vw;
+            height: 20vw;
+        }
+        .emoji-row {
+            font-size: 7vw;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .header h1 {
+            font-size: 8vw;
+        }
+        .vegetable div {
+            font-size: 8vw;
+        }
+        .daily-vegetable {
+            width: 80vw;
+            height: 15vh;
+        }
+        .emoji-row {
+            font-size: 8vw;
+        }
+    }
+</style>
+
+    <style>
+        /* 新增整体花边容器 */
+        .page-border {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        /* 花边元素 */
+        .corner-border {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%2381c784" d="M100,0 C60,20 40,40 20,60 C0,80 0,100 0,100 L0,0 Z"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.6;
+        }
+        
+        .corner-1 { top: 0; left: 0; transform: rotate(0deg); }
+        .corner-2 { top: 0; right: 0; transform: rotate(90deg); }
+        .corner-3 { bottom: 0; right: 0; transform: rotate(180deg); }
+        .corner-4 { bottom: 0; left: 0; transform: rotate(270deg); }
+        
+        .side-border {
+            position: absolute;
+            width: 100%;
+            height: 50px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><path fill="%2381c784" d="M0,0 C20,10 30,15 50,10 C70,5 80,10 100,0 L100,20 C80,10 70,15 50,10 C30,5 20,10 0,20 Z"/></svg>');
+            background-repeat: repeat-x;
+            opacity: 0.5;
+        }
+        
+        .side-top { top: 0; }
+        .side-bottom { bottom: 0; transform: rotate(180deg); }
+        
+        body {
+            font-family: "Comic Sans MS", cursive;
+            background-color: #e8f5e9;
+            margin: 0;
+            padding: 20px;
+            position: relative;
+            min-height: 100vh;
+        }
+      
+
+        .header h1 {
+            font-size: 80px;
+            margin: 0;
+            padding: 10px 0;
+            color: #2e7d32;
+        }
+
+        .vegetable div {
+            font-size: 100px;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .vegetable-garden {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .vegetable {
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.3s;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: white;
+        }
+
+        .vegetable:hover {
+            transform: scale(1.1);
+            background-color: #f0f4c3;
+        }
+
+        .vegetable img {
+            width: 700px;
+            height: 600px;
+            margin-bottom: 10px;
+        }
+
+        .jump {
+            animation: jump 0.5s;
+        }
+
+        @keyframes jump {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+        
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background-color: #81c784;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            z-index: 100;
+        }
+        
+        .daily-vegetable {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            color: #2e7d32;
+            text-align: center;
+            border: 3px dashed #81c784;
+            box-sizing: border-box;
+            flex-shrink: 0;
+            margin: 0 40px;
+        }
+
+        .carousel-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 0px;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .chef-carousel {
+            position: relative;
+            width: 500px;
+            height: 700px;
+            overflow: hidden;
+            border-radius: 20px;
+            background-color: transparent;
+            box-shadow: none;
+            border: none;
+        }
+
+        .chef-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(2deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(10px) rotate(-2deg); }
+        }
+
+        .chef-slide.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-border">
+        <div class="corner-border corner-1"></div>
+        <div class="corner-border corner-2"></div>
+        <div class="corner-border corner-3"></div>
+        <div class="corner-border corner-4"></div>
+        <div class="side-border side-top"></div>
+        <div class="side-border side-bottom"></div>
+    </div>
+
+    
+    <div class="carousel-container">
+        <div class="chef-carousel">
+            <img src="vegetable_imagescarrot/厨师2.png" alt="小厨师" class="chef-slide active">
+        </div>
+
+        <div class="daily-vegetable">
+            <div class="emoji-row">每日食物明星</div>
+        </div>
+
+        <div class="chef-carousel">
+            <img src="vegetable_imagescarrot/我是小农夫1.png" alt="开心" class="chef-slide active">
+            <img src="vegetable_imagescarrot/我是小厨师1.png" alt="小厨师" class="chef-slide">
+        </div>
+    </div>
+
+    <div class="vegetable-garden">
+        <div class="vegetable" onclick="playVegetableSound('carrot')">
+            <img src="vegetable_imagescarrot/夜开花.png" alt="夜开花">
+            <div>夜开花</div>
+        </div>
+        <div class="vegetable" onclick="playVegetableSound('tim')">
+            <img src="vegetable_imagescarrot/荠菜.png" alt="荠菜">
+            <div>荠菜</div>
+        </div>
+    </div>
+
+    <!-- 背景音乐播放器 -->
+    <audio id="backgroundMusic" loop>
+        <source src="sound/背景.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- 互动音效播放器 -->
+    <audio id="soundPlayer"></audio>
+    
+    <!-- 音乐控制按钮 -->
+    <div class="music-control" onclick="toggleMusic()">
+        <span id="musicIcon">🔊</span> 背景音乐
+    </div>
+
+    <script>
+        // 全局音频控制
+        const bgMusic = document.getElementById("backgroundMusic");
+        const soundPlayer = document.getElementById("soundPlayer");
+        const musicIcon = document.getElementById("musicIcon");
+        let bgMusicWasPlaying = false;
+
+        // 两侧轮播控制
+        const carousels = {
+            left: {
+                current: 0,
+                slides: document.querySelectorAll('.carousel-container > div:first-child .chef-slide')
+            },
+            right: {
+                current: 0,
+                slides: document.querySelectorAll('.carousel-container > div:last-child .chef-slide')
+            }
+        };
+
+        // 自动轮播
+        function rotateCarousel(side) {
+            const carousel = carousels[side];
+            carousel.slides[carousel.current].classList.remove('active');
+            carousel.current = (carousel.current + 1) % carousel.slides.length;
+            carousel.slides[carousel.current].classList.add('active');
+        }
+
+        // 启动轮播
+        function startCarousels() {
+            setInterval(() => rotateCarousel('left'), 4000);
+            setInterval(() => rotateCarousel('right'), 4500);
+        }
+
+        // 播放蔬菜声音
+        function playVegetableSound(veg) {
+            // 保存背景音乐状态并暂停
+            bgMusicWasPlaying = !bgMusic.paused;
+            if (bgMusicWasPlaying) {
+                bgMusic.pause();
+            }
+            
+            // 设置并播放蔬菜音频
+            soundPlayer.src = veg === 'carrot' ? "sound/夜开花.mp3" : "sound/荠菜.mp3";
+            soundPlayer.currentTime = 0;
+            
+            soundPlayer.play().catch(error => {
+                console.error("音频播放失败:", error);
+                if (bgMusicWasPlaying) bgMusic.play();
+            });
+            
+            // 跳跃动画
+            event.currentTarget.classList.add('jump');
+            setTimeout(() => event.currentTarget.classList.remove('jump'), 500);
+        }
+
+        // 监听蔬菜音频结束
+        soundPlayer.addEventListener('ended', () => {
+            if (bgMusicWasPlaying) {
+                bgMusic.play().catch(e => console.error("恢复背景音乐失败:", e));
+            }
+        });
+
+        // 音乐开关
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicIcon.textContent = "🔊";
+            } else {
+                bgMusic.pause();
+                musicIcon.textContent = "🔇";
+            }
+        }
+
+        // 初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            startCarousels();
+            bgMusic.volume = 0.6;
+            bgMusic.play().catch(e => musicIcon.textContent = "🔇");
+        });
+    </script>
+</body>
+</html>
